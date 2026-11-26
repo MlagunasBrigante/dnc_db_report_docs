@@ -29,6 +29,7 @@ size: S
 - **GAP-08 fix:** The S1 fix to `run.py:819-838` (recording status as DONE even on failure) is replaced by checking the failed_items table: if the lead is in failed_items with resolved_at=NULL, it's not DONE
 
 - **Absorbs order 2's former AC3 (D-38 (1), 2026-11-25):** under the copy pattern SQLite `batch_status` holds successful batches only, so a failed Stage 2 batch is proven here through `failed_items` (AC2), not through `scrub_batches`.
+- [ ] #open-question **Stage metrics of failed runs (2026-11-25, order-2 branch review):** since the CSV was retired, only the success path writes `run_stage_metrics`, so a failed run leaves none. Writing them on failure must not collide with the resumed run's rows (same `run_id`, key `(snapshot_month, run_id, stage)`, plain INSERT): options are `ON CONFLICT DO NOTHING` or a per-attempt key.
 
 ## Dependencies
 - [[Story - One retry policy for every API call]] (S1). This story persists its events; no per-stage capture logic is written here.

@@ -58,7 +58,7 @@ Sprints are sequential. Each one starts only when the previous one is stable. Al
 - [ ] [[Epic - PostgreSQL system of record]]
     - [x] [[Story - Raw snapshot and run record land in Postgres]]
     - [ ] [[Story - All stages write to Postgres with lineage]]
-    - [ ] [[Story - Closed months become read-only]]
+    - [x] [[Story - Closed months become read-only]]
     - [ ] [[Story - Report generated from Postgres]]
 - [ ] [[Epic - Failures captured and patched]]
     - [ ] [[Story - Failed items captured per stage]]
