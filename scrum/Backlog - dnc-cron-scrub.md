@@ -52,6 +52,10 @@ Sprints are sequential. Each one starts only when the previous one is stable. Al
     - [ ] [[Story - Stage 2 mean memory reduced]]  ← only after Stage 4 is stable
 
 ## S2 — Technical migration
+> [!warning] ⏸ Project paused 2026-12-02 (`<owner>`)
+> **Where:** S2, between order 2 and order 3. Order 2 ([[Story - All stages write to Postgres with lineage]]) is merged with AC7, AC8 and the merge of `s2/feat/order2-remaining-acs` still open. Order 3 is half done: [[Story - Closed months become read-only]] done 2026-11-26, [[Story - Report generated from Postgres]] not started. Its pending decisions (R2-1 to R2-4) are tagged `#open-question` in those two stories.
+> **Resume:** check the 2026-12-01 ITServer run and load it into `dnc`, then answer R2-1 to R2-4. Details: [[Prioritization and Risk Register]] → "Where S2 stands". Production (`dnc-scrub` on the ITServer, monthly on the 1st) keeps running during the pause.
+
 - Carried from S1:
     - [ ] [[Story - Rotate exposed credentials and retire the old repo]]  (Must, D-08)
 > Key decisions (2026-11-10): D-04 = no n8n rewrite (Python + Docker + PostgreSQL); D-18 = dedicated `dnc` database ([[Decision - Dedicated PostgreSQL database]]).
