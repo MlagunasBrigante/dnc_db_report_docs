@@ -20,7 +20,8 @@ size: M
 > - [x] AC4/AC6 compare on fixture `a0afc7ba` ✅ 2026-11-26: all MATCH, exit 0 (first attempt had passed the `<…>` placeholder literally).
 > - [x] ITServer clone back on `main` (`4979639`) ✅ 2026-11-26; test image `dnc-scrub:order2b` (`8650dd3`) left in place.
 > - [ ] AC7 real load (2026-11-26 preview: 30 rows, all uuid5; see Notes).
-> - [ ] Merge `s2/feat/order2-remaining-acs` (`8650dd3`, pushed 2026-11-26) after the checks above.
+> - [ ] Merge `s2/feat/order2-remaining-acs` after the checks above (pushed at `8650dd3` 2026-11-26; local tip `fee1bb8` adds the doc-sync README edits, push it).
+> - [ ] Check the outcome of the 2026-12-01 ITServer run (not yet reviewed at the 2026-12-02 pause).
 
 ## User Story
 **As** `<owner>` (pipeline owner), **I want** every pipeline stage (cleaned phones, scrub batches/results, interpreted results, tag updates) to write to Postgres with foreign keys back to the raw snapshot, **so that** I can trace any lead's final tag back through every transformation to the original LawRuler row.
@@ -36,7 +37,7 @@ size: M
 - [ ] **Given** all stages write to Postgres, **when** the migration lands, **then** `Docs/Reference/pipeline-stages-reference.md` is updated: SQLite tables, ATTACH and file paths are replaced by the Postgres tables (its *S2 Mapping* section is the starting point), and the runbook is checked for the same. (`<owner>`, 2026-11-10.)
 
 ## Notes
-- **2026-11-26 AC7 preview (`--dry-run`, schema `dnc`):** 6 ITServer + 24 Mac rows, dry-run rows excluded, 0 already in the table, 30 to insert. Run-ID resolution: 0 lookup, 30 uuid5. The 2026-11-21 ITServer and Mac runs started 0.55 s apart and both matched the same `pipeline_run`, so D-39's ambiguity rule gave both a uuid5: the 11-21 metrics are **not** joinable to their run. Later single-host runs (2026-12-01 onward) still match. The Mac baseline (2026-10-28, `notebook-era`) carries 6 duplicate rows with doubled stage names (`Stage 1 Stage 1 Ingest`), written by `tools/backfill_memory_log.py:54`. #open-question load them as is, or normalise the names first?
+- **2026-11-26 AC7 preview (`--dry-run`, schema `dnc`):** 6 ITServer + 24 Mac rows, dry-run rows excluded, 0 already in the table, 30 to insert. Run-ID resolution: 0 lookup, 30 uuid5. The 2026-11-21 ITServer and Mac runs started 0.55 s apart and both matched the same `pipeline_run`, so D-39's ambiguity rule gave both a uuid5: the 11-21 metrics are **not** joinable to their run. Later single-host runs (2026-12-01 onward) still match. The Mac baseline (2026-10-28, `notebook-era`) carries 6 duplicate rows with doubled stage names (`Stage 1 Stage 1 Ingest`), written by `tools/backfill_memory_log.py:54`. #open-question load them as is, or normalise the names first? Proposed 2026-11-26 (R2-1): **A** normalise the doubled names in the loader (duplicates collapse, 24 rows); B load as is (10-28 shows 12 stages); C skip the 10-28 baseline. Not yet decided (paused 2026-12-02).
 - **Input:** `Docs/Reference/pipeline-stages-reference.md` (per-stage inputs/outputs, formerly S1 DNCUP-5) defines the schema for all stage tables
 - **Per-run uniqueness:** `(run_id, lead_id, phone)` prevents duplicates within a run but allows the same lead to appear in different monthly runs
 - **FK strategy:** Surrogate keys (`id SERIAL`) as PKs for downstream tables; `cleaned_phones` references `raw_snapshot` by the composite key `(snapshot_month, run_id, lead_id, phone)` (FK to the partitioned parent, allowed since PG12); other stage tables reference parent stage's `id`, plus `run_id` for partition pruning. Per D-24 (2026-11-13): any unique key/PK on a partitioned table must include its partition column.

@@ -1,7 +1,7 @@
 ---
 type: log
 project: dnc-cron-scrub
-last_synced_dev_commit: b71cf980ae2fe986ee1c254512165ad2098398cf
+last_synced_dev_commit: 4979639c28117f9f2d5fed854de6048edc7040c9
 tags: [project/dnc-cron-scrub, doc-sync]
 ---
 # Doc-sync log
@@ -40,6 +40,26 @@ Written by the weekday 07:00 CST Hermes cron job "dnc-cron-scrub doc sync". Each
 > Step 4, log: insert a new entry directly under the marker comment in the log note (newest on top), then set last_synced_dev_commit to H. Entry format: a heading '## YYYY-MM-DD: Dev main <short H>', then **Commits since last sync** (one-line list or 'first baseline'), **Auto-fixed** (bullets: file, change, evidence path:line; or none), **Needs `<owner>`** (bullets of judgment items and anything not auto-fixed, each with evidence and a suggested action; or none). Keep it under about 25 lines. Final reply: the entry text.
 
 <!-- entries below, newest first -->
+- 2026-12-02: no change on Dev main (4979639).
+
+## 2026-11-27: Dev main 4979639
+**Commits since last sync:** 15 (b71cf98…4979639), merge of PR #3 `s2/feat/all-stages-postgres`: Stage 2–4 DDL `schema/002_stage_tables.sql` + `verify_all_stages.sql`, `dnc/pg_store.py` stage copy / run-status / stage-metrics writers wired into `run.py`, `tools/load_sqlite_fixture.py`, full UTC timestamps in `stage_metrics.py`, follow-up warning for post-Stage-6 Postgres failures, ITServer test fixes. 8 files, +3214/−5. No new env var, Dockerfile, volume or output-layout change.
+**Auto-fixed:**
+- `Dev/README.md:314` PostgreSQL section: Stages 2–4 copies, final run status and stage metrics written to Postgres, copy failures alerted, run continues (D-36), follow-up warning (`run.py:2248-2334,2529-2582`). Dev on `main`.
+- `Dev/README.md:319-320`: + `002_stage_tables.sql`, `verify_all_stages.sql` (`schema/002_stage_tables.sql:1-19`, `verify_all_stages.sql:1-13`).
+- `Dev/README.md:330`: + fixture loader flags (`tools/load_sqlite_fixture.py:203-235`).
+- `Docs/README.md:16`: 53 → 54 stories; `:23` GAP-01…39 → 40, D-01…34 → 39 (`Scope.md:212,255`).
+- Project `README.md:41` status table: + [[Story - All stages write to Postgres with lineage]] 🔄 Merged — awaiting ACs 7, 8 (story:8).
+**Needs `<owner>`:**
+- [[Story - All stages write to Postgres with lineage]] todo (story:19) cites `tools/load_memory_log.py`, which exists only on `s2/feat/order2-remaining-acs`, not `main`. Document it in `Dev/README.md` when that branch merges (AC8).
+- `Dev/CLAUDE.md:15` `tools/` row lists 2 of 4 tools (missing `verify_raw_snapshot.py`, `load_sqlite_fixture.py`). Local file; edit by hand.
+- Project `README.md:84-85` Roadmap: Now and Next lines are identical (both S2). Set Next to S3.
+- Carried over: `schema/000_roles_and_database.sql:3` "PostgreSQL 13.23+" vs 17+ (D-23); fix on the next code branch.
+- Carried over: project `README.md:91-92` Open Gaps: D-04 still pending, [[Decision - Dedicated PostgreSQL database]] "proposed"; D-23…39, GAP-35…40 absent. Edit by hand.
+- Carried over: GAP-31/32/33 still "fixed on `s1/fix/code-review-findings`" (`Scope.md`); now on main.
+- Checks clean: backlog boxes (54 stories) vs `status`, other 25 status rows, 14 epics / 54 stories in Backlog intro, wikilinks resolve, no new TODO/FIXME in the diff; GAP-40 covers the new `raw_phone` link failure mode.
+- Uncommitted: `Dev/README.md`, `Docs/README.md` and this log (this run's edits). Commit when ready (neutral identity).
+
 - 2026-11-24: no change on Dev main (b71cf98).
 
 ## 2026-11-23: Dev main b71cf98

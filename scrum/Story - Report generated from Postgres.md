@@ -28,6 +28,11 @@ size: S
 - **Verification dataset:** Use 2026-11-21 (the parallel run proven identical on both hosts, order 0) as the gold standard for comparison (D-36; was 2026-10-28)
 
 - **2026-11-25 (D-38 (2)):** AC1 also covers the "Stage 5 reads from `leads_with_tags`" half split off order 2's AC4.
+- **Pending decisions (proposed 2026-11-26, round 2; not decided, paused 2026-12-02):**
+  - #open-question **R2-2 report source vs fallback.** AC5 ("Postgres unreachable → run failed") conflicts with D-36 (1) (copy failure alerted, run continues on SQLite; SQLite stays the fallback until cutover, order 13). Proposed **A:** Stage 5 reads Postgres; if Postgres is unreachable or the run's copy failed, it builds the report from SQLite, alerts, and marks the run degraded; AC5 reworded. B: Postgres only, run fails (no report on the 1st if Postgres is down).
+  - #open-question **R2-3 AC3 wording.** Tables are `PARTITION BY LIST (snapshot_month)` (`Dev/schema/002_stage_tables.sql`), so the query must filter on `snapshot_month`, not only `run_id`; and EXPLAIN never prints "Partitions scanned: 1". Proposed: "the plan lists only the `_YYYYMM` partition".
+  - #open-question **R2-4 AC2 without PII.** A CSV diff prints names and phones on the ITServer terminal. Proposed: compare row count, column names and a SHA-256 of the sorted lead IDs against `2026-11-21/processed/leads_with_tags_2026-11-21.csv`.
+- **Code facts (2026-11-26):** Stage 5 `generate_report` reads `SELECT * FROM leads_with_tags` from the SQLite staging DB (`Dev/run.py:1302`) and the ODS for totals; called at `run.py:2339`. Branch this story off `main` after order 2 merges.
 
 ## Dependencies
 - [[Story - All stages write to Postgres with lineage]] (leads_with_tags_YYYYMM must exist)
